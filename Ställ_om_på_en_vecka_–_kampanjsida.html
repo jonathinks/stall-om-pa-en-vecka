@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ställ om på en vecka! – Omställningsnätverket</title>
+<meta name="description" content="Omställningsnätverket och våra medlemsföreningar bjuder in alla Sveriges invånare att ställa om på en vecka. Åtta dagar, åtta områden, ett steg i taget.">
+<meta property="og:title" content="Ställ om på en vecka!">
+<meta property="og:description" content="Åtta dagar för mer gemenskap, mer resiliens och mindre press på ekosystemen.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C3A5B">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --navy:#0C3A5B;
+    --steel:#3D6FA6;
+    --teal:#0E7E93;
+    --plum:#9C4A74;
+    --rose:#D6425B;
+    --amber:#EFAF4F;
+    --cream:#FDFAF6;
+
+    --maxw:1080px;
+    --prose:68ch;
+    --pad:clamp(1.25rem, 5vw, 3.5rem);
+
+    --serif:"Roboto Slab","Rockwell","Iowan Old Style",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-size:clamp(1.02rem,.96rem + .25vw,1.13rem);
+    line-height:1.65;
+    background:var(--navy);
+    color:var(--navy);
+    text-rendering:optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0 0 .5em}
+  h2{font-size:clamp(2.2rem,1.4rem + 3.2vw,3.6rem)}
+  h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.7rem);margin-top:1.6em}
+  h4{font-size:1.08rem;margin:1.6em 0 .3em}
+  p{margin:0 0 1em}
+  a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--accent,#D6425B)}
+  a:hover{text-decoration-thickness:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent,var(--rose));outline-offset:3px;border-radius:2px}
+  strong{font-weight:650}
+
+  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:var(--navy);padding:.6rem 1rem;z-index:200}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* ---------- progress ---------- */
+  #progress{
+    position:fixed;inset:0 auto auto 0;height:3px;width:0;
+    background:var(--rose);z-index:120;pointer-events:none;
+  }
+
+  /* ---------- sections ---------- */
+  .sec{
+    position:relative;width:100%;
+    padding:clamp(4.5rem,9vh,7.5rem) var(--pad) clamp(4rem,8vh,6rem);
+    min-height:100svh;
+    display:flex;align-items:center;
+    scroll-margin-top:0;
+  }
+  .sec > .wrap{width:100%;max-width:var(--maxw);margin:0 auto}
+
+  .sec--navy{background:var(--navy);color:var(--cream);--muted:rgba(253,250,246,.74);--rule:rgba(253,250,246,.26);--accent:var(--amber);--accent-soft:rgba(239,175,79,.16)}
+  .sec--cream{background:var(--cream);color:var(--navy);--muted:rgba(12,58,91,.74);--rule:rgba(12,58,91,.18);--accent:var(--rose);--accent-soft:rgba(214,66,91,.10)}
+  .sec--steel{background:var(--steel);color:var(--cream);--muted:rgba(253,250,246,.80);--rule:rgba(253,250,246,.30);--accent:var(--amber);--accent-soft:rgba(239,175,79,.18)}
+  .sec--plum{background:var(--plum);color:var(--cream);--muted:rgba(253,250,246,.80);--rule:rgba(253,250,246,.30);--accent:var(--amber);--accent-soft:rgba(239,175,79,.18)}
+  .sec--teal{background:var(--teal);color:var(--cream);--muted:rgba(253,250,246,.82);--rule:rgba(253,250,246,.32);--accent:var(--amber);--accent-soft:rgba(239,175,79,.18)}
+  .sec--amber{background:var(--amber);color:var(--navy);--muted:rgba(12,58,91,.78);--rule:rgba(12,58,91,.24);--accent:var(--rose);--accent-soft:rgba(214,66,91,.12)}
+
+  .eyebrow{
+    display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+    font-family:var(--sans);font-size:.82rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 1rem;
+  }
+  .eyebrow .day{display:inline-flex;align-items:center;gap:.55rem}
+  .eyebrow .day::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--accent);display:inline-block}
+  .eyebrow .sep{opacity:.5}
+
+  .lede{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.3rem,1.05rem + 1.1vw,1.85rem);line-height:1.3;
+    max-width:24em;margin:0 0 1.2em;
+  }
+
+  /* ---------- text + floating pictures ---------- */
+  .prose{max-width:100%}
+  .prose::after{content:"";display:block;clear:both}
+  .prose > p, .prose > ul, .prose > ol, .prose > h3, .prose > h4, .prose > blockquote,
+  .prose > .todo-title, .prose > .prose-note{max-width:var(--prose)}
+
+  figure.fig{
+    margin:0;
+  }
+  figure.fig--right{float:right;width:clamp(230px,32%,360px);margin:.35rem 0 1.4rem 2.2rem}
+  figure.fig--left{float:left;width:clamp(230px,32%,360px);margin:.35rem 2.2rem 1.4rem 0}
+
+  .ph{
+    position:relative;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1.1rem;
+    border:1.5px dashed color-mix(in srgb, currentColor 38%, transparent);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px);
+    color:var(--muted);
+  }
+  .ph span{font-size:.8rem;line-height:1.4;max-width:17em}
+  .ph span b{display:block;font-weight:650;letter-spacing:.06em;text-transform:uppercase;font-size:.66rem;margin-bottom:.35rem;color:var(--accent)}
+  figure.fig figcaption{font-size:.75rem;color:var(--muted);margin-top:.4rem;line-height:1.4}
+
+  /* När en rubrik möter en bild höger: rubriken börjar under bilden */
+  .prose h3, .prose h4{clear:both}
+
+  .source{font-size:.78rem;color:var(--muted);max-width:var(--prose);margin-top:2.2rem;border-top:1px solid var(--rule);padding-top:.8rem;clear:both}
+
+  @media (max-width:760px){
+    figure.fig--right, figure.fig--left{
+      float:none;width:100%;margin:1.3rem 0 1.5rem;
+    }
+  }
+
+  /* ---------- lists ---------- */
+  ul.do, ul.plain{margin:0 0 1.2em;padding:0;list-style:none}
+  ul.do li{position:relative;padding-left:1.9rem;margin-bottom:.85em}
+  ul.do li::before{
+    content:"";position:absolute;left:0;top:.45em;width:1.05rem;height:1.05rem;border-radius:50%;
+    background:var(--accent-soft);border:2px solid var(--accent);
+  }
+  ul.do li::after{
+    content:"";position:absolute;left:.34rem;top:.66em;width:.38rem;height:.2rem;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);
+  }
+  ol.ask{counter-reset:q;list-style:none;padding:0;margin:0 0 1.2em}
+  ol.ask li{counter-increment:q;position:relative;padding-left:2.4rem;margin-bottom:.7em}
+  ol.ask li::before{
+    content:counter(q);position:absolute;left:0;top:-.05em;
+    font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--accent);
+  }
+  .todo-title{font-family:var(--serif);font-size:1.25rem;margin:1.6em 0 .7em}
+
+  /* ---------- section 1 specifics ---------- */
+  .intro-logo{
+    background:var(--cream);padding:clamp(1.4rem,3vw,2.2rem);border-radius:4px;
+    max-width:520px;margin:0 0 clamp(2rem,4vh,2.8rem);
+    box-shadow:0 14px 40px rgba(0,0,0,.22);
+  }
+  .intro-logo img,.intro-logo svg{display:block;width:100%;height:auto}
+  .intro-logo svg{display:none}
+  .campaign-mark{
+    font-family:var(--serif);font-weight:700;letter-spacing:-.015em;line-height:.95;
+    font-size:clamp(2.9rem,1.7rem + 5.4vw,5.6rem);margin:0 0 1.3rem;text-wrap:balance;
+  }
+  .campaign-mark em{font-style:normal;color:var(--amber)}
+
+  .partners{margin-top:clamp(2.4rem,5vh,3.2rem)}
+  .partners p.k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem;font-weight:650}
+  .logo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+  .logo-slot{
+    height:78px;display:grid;place-items:center;padding:.6rem;text-align:center;
+    border:1.5px dashed rgba(253,250,246,.34);border-radius:3px;
+    color:rgba(253,250,246,.82);font-size:.78rem;line-height:1.25;letter-spacing:.01em;
+  }
+  .intro-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.15rem;border-radius:3px;
+    font-weight:650;text-decoration:none;font-size:.95rem;border:2px solid var(--amber);color:var(--amber);
+    transition:background .18s ease,color .18s ease;
+  }
+  .btn:hover{background:var(--amber);color:var(--navy)}
+  .btn--solid{background:var(--amber);color:var(--navy)}
+  .btn--solid:hover{background:var(--cream);border-color:var(--cream);color:var(--navy)}
+
+  /* ---------- scroll cue ---------- */
+  #cue{
+    position:fixed;left:50%;bottom:clamp(1rem,3vh,2rem);transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.35rem;
+    color:var(--cream);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650;
+    z-index:110;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.35);
+    opacity:1;transition:opacity .35s ease, transform .35s ease;
+  }
+  #cue.hidden{opacity:0;transform:translate(-50%,12px)}
+  #cue svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @media (prefers-reduced-motion: reduce){
+    #cue svg{animation:none}
+    .js .reveal{opacity:1 !important;transform:none !important}
+  }
+
+  /* ---------- rail ---------- */
+  .rail{
+    position:fixed;right:clamp(.5rem,1.4vw,1.1rem);top:50%;transform:translateY(-50%);
+    z-index:115;display:flex;flex-direction:column;gap:.15rem;
+  }
+  .rail a{
+    display:flex;align-items:center;justify-content:flex-end;gap:.55rem;
+    padding:.42rem .2rem;text-decoration:none;color:var(--cream);
+    font-size:.72rem;letter-spacing:.06em;opacity:.62;transition:opacity .2s ease;
+  }
+  .rail a span.label{
+    opacity:0;transform:translateX(6px);transition:opacity .2s ease,transform .2s ease;
+    background:rgba(12,58,91,.86);padding:.18rem .45rem;border-radius:2px;white-space:nowrap;
+  }
+  .rail a:hover span.label,.rail a:focus-visible span.label{opacity:1;transform:none}
+  .rail a .dot{
+    width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;display:block;flex:none;
+    background:transparent;transition:background .2s ease,transform .2s ease;
+  }
+  .rail a.active{opacity:1}
+  .rail a.active .dot{background:currentColor;transform:scale(1.3)}
+  @media (max-width:820px){.rail a span.label{display:none}}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--navy);color:var(--cream);padding:clamp(3rem,6vh,4.5rem) var(--pad) 2.5rem;
+    border-top:1px solid rgba(253,250,246,.16);
+  }
+  footer .wrap{max-width:var(--maxw);margin:0 auto}
+  footer .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem}
+  footer h3{font-size:1.15rem;margin:0 0 .6rem}
+  footer p,footer li{font-size:.92rem;color:rgba(253,250,246,.82)}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:.35rem}
+  footer a{color:var(--cream);text-decoration-color:rgba(239,175,79,.6)}
+  .fineprint{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(253,250,246,.14);font-size:.78rem;color:rgba(253,250,246,.6)}
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#mat">Hoppa direkt till Måndag – Maten</a>
+<div id="progress" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Hoppa mellan veckans dagar">
+  <a href="#start"><span class="label">Innan vi börjar</span><span class="dot"></span></a>
+  <a href="#mat"><span class="label">Måndag – Maten</span><span class="dot"></span></a>
+  <a href="#prylar"><span class="label">Tisdag – Prylarna</span><span class="dot"></span></a>
+  <a href="#pengar"><span class="label">Onsdag – Pengarna</span><span class="dot"></span></a>
+  <a href="#boende"><span class="label">Torsdag – Boendet</span><span class="dot"></span></a>
+  <a href="#transport"><span class="label">Fredag – Transporten</span><span class="dot"></span></a>
+  <a href="#larande"><span class="label">Lördag – Lärandet</span><span class="dot"></span></a>
+  <a href="#inre"><span class="label">Söndag – Inre omställning</span><span class="dot"></span></a>
+  <a href="#grupp"><span class="label">Måndag igen – Gruppen</span><span class="dot"></span></a>
+</nav>
+
+<div id="cue" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>
+  Scrolla för att fortsätta
+</div>
+
+<!-- ============================================================
+     SEKTION 1 – INNAN VI BÖRJAR
+     ============================================================ -->
+<section class="sec sec--navy" id="start" data-sec>
+  <div class="wrap">
+    <div class="intro-logo reveal">
+      <img src="assets/logo/omstallningsnatverket.png" alt="Omställningsnätverket" width="720" height="287"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg viewBox="0 0 720 260" role="img" aria-label="Omställningsnätverket" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="22" width="688" height="216" rx="8" fill="none" stroke="#2E8B8B" stroke-width="7"/>
+        <path d="M142 198 C142 162 136 130 122 100 C112 76 96 60 74 52 C58 68 50 96 54 128 C58 162 92 190 142 198 Z" fill="#2E8B8B"/>
+        <path d="M146 198 C154 164 164 140 184 122 C196 110 210 104 222 102 C222 120 216 144 204 164 C192 184 170 196 146 198 Z" fill="#2E8B8B"/>
+        <path d="M140 196 L138 240" stroke="#2E8B8B" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <text x="228" y="132" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="64" fill="#1C2430">Omställnings</text>
+        <text x="228" y="212" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="64" fill="#1C2430">nätverket</text>
+      </svg>
+    </div>
+
+    <p class="eyebrow reveal"><span class="day">Innan vi börjar</span><span class="sep">·</span><span>Ställ om på en vecka!</span></p>
+
+    <h1 class="campaign-mark reveal">Ställ om<br>på en <em>vecka!</em></h1>
+
+    <p class="lede reveal">Omställningsnätverket, tillsammans med våra medlemsföreningar, bjuder in alla Sveriges invånare att ställa om på en vecka. Under veckan går vi varje dag in på hur du kan ställa om en aspekt av ditt liv – till mer gemenskap och resiliens, och mindre press på våra ekosystem och de arter vi delar planeten med. Vissa saker går att göra idag, andra på lite längre sikt. Vi hoppas att det väcker en idé hos dig som leder till handling, idag eller imorgon. Välkommen till Omställningsveckan.</p>
+
+    <div class="prose reveal">
+      <p>Innan vi drar igång börjar vi med analysen. För vad är det egentligen som behöver ställas om – och varför?</p>
+
+      <h3>Krisen som består av alla de andra</h3>
+      <p>De kriser vi lever i hänger ihop. Klimatförändringarna, artdöden, utarmningen av naturresurser och de ekonomiska och sociala klyftorna är inte separata problem som kan lösas var och en för sig. De är uttryck för samma sak: ett samhällssystem byggt för ständig tillväxt och ökad förbrukning, utan inbyggd förmåga att tåla störningar. Vi kallar det ibland <em>metakrisen</em> – krisen som består av alla de andra.</p>
+      <p>Mer av samma lösning löser inte problemet. Grön teknik kan sänka bilarnas utsläpp per kilometer, men om antalet bilar och antalet mil fortsätter att öka räcker det inte. Slutsatsen är att samhället behöver förändras i grunden, inte bara finjusteras – och att det handlar om vilka värderingar, världsbilder och antaganden samhället vilar på.</p>
+
+      <h3>Från Kinsale till Totnes – och vidare</h3>
+      <p>Omställningsrörelsen började med en konkret och obekväm fråga: vad händer med en stad som får slut på billig energi? I Kinsale på Irland ritade läraren Rob Hopkins och hans studenter 2005 en plan för hur orten skulle kunna bli mindre beroende av olja. Ett år senare, i Totnes i Devon, formades den första <em>Transition Town</em> – en stad som bestämde sig för att ta ansvar för sin egen framtid i stället för att vänta på någon annan.</p>
+      <p>Idén byggde på permakultur, systemtänkande och en envis tilltro till att vanliga människor kan – och måste – göra saker själva. Sedan dess har rörelsen vuxit från en stad till mer än tusen lokala initiativ i över 60 länder. 2009 kom den till Sverige, och 2013 bildades Omställningsnätverket som nationell hubb. Vi beskriver oss gärna som ett socialt experiment i realtid: vi lär av varandra och av våra misstag, och vi delar fritt av det vi hittar.</p>
+
+      <h3>Vad är då en omställningsby?</h3>
+      <p>Det är varken en politisk kampanj eller en produkt. Det är en process, en plats och en grupp människor som gemensamt börjar ställa om där de står. Vägledande för arbetet är principerna: vi respekterar resursbegränsningarna, vi arbetar lokalt, vi gör det själva, vi delar fritt av idéer och makt, vi samarbetar hellre än letar efter fiender, vi främjar inkludering – och vi ger plats åt lust, vila och reflektion.</p>
+      <p>Resiliens är nyckelordet. Ett lokalsamhälle med många relationer, många kunniga människor och många vägar till mat, värme och hjälp står emot störningar bättre än ett som har en enda leverantör och en enda lösning.</p>
+
+      <h3>Varför en vecka?</h3>
+      <p>För att omställning inte börjar med ett beslut utan med ett steg. Under sju dagar tar vi oss an sex områden – maten, prylarna, pengarna, boendet, transporten och lärandet – och på söndagen vänder vi blicken inåt, mot den inre omställningen. På måndagen igen handlar det om att starta något tillsammans där du bor.</p>
+      <p>Inget av detta är krav. Det är erbjudanden. Ta det som passar dig, idag eller om ett år. Vi tror att förändring börjar med den plats och de människor som redan finns omkring dig. Nu börjar vi.</p>
+    </div>
+
+    <div class="intro-cta reveal">
+      <a class="btn btn--solid" href="#mat">Måndag: Maten</a>
+      <a class="btn" href="https://www.omstallning.net/om-oss-1">Om Omställningsnätverket</a>
+    </div>
+
+    <div class="partners reveal">
+      <p class="k">Tillsammans med våra medlemsföreningar</p>
+      <div class="logo-row">
+        <div class="logo-slot">Andelsjordbruk Sverige</div>
+        <div class="logo-slot">Kollaborativ Ekonomi Sverige</div>
+        <div class="logo-slot">Ekobanken</div>
+        <div class="logo-slot">Omställningskanalen</div>
+        <div class="logo-slot">Holma folkhögskola</div>
+        <div class="logo-slot">Studiefrämjandet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 2 – MÅNDAG: MATEN
+     ============================================================ -->
+<section class="sec sec--cream" id="mat" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Måndag</span><span class="sep">·</span><span>Dag 1 av 8</span></p>
+    <h2 class="reveal">Maten</h2>
+    <p class="lede reveal">Mat är något mer, mycket mer, än vilken vara som helst på marknaden. Det är vardag, det är fest och det är framför allt vår direkta koppling till jorden.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Tillsammansodling i staden – händer i jord, odlingslådor mellan husen</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Idag är den mesta maten vi äter industriellt producerad, med lång väg mellan jord och bord. Storskaliga monokulturer, intensivt beroende av olika insatsvaror, kännetecknar livsmedelsindustrin, med konsekvenser som näringsbortfall, förlorade ekosystem, stora brister i djurhållning och förlust av matjord. Utvecklingen har också gjort systemet skört.</p>
+      <p>För hundra år sedan fanns omkring 400 000 gårdar i Sverige. Idag finns knappt 56 000. Försörjningsförmågan är låg, beroendet av importerade insatsvaror stort – och i en kris blir vi väldigt snabbt utan mat.</p>
+      <p>Men mat är också det område där du kan göra mest, snabbast, och där du samtidigt får något tillbaka: smak, kunskap, grannar. Kanske till och med nya vänner för livet.</p>
+
+      <h3>Vad kan du göra för att ställa om ditt liv i matens namn?</h3>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Grönsakslåda från andelsjordbruk, nyplockad och packad</span></div>
+        <figcaption>Foto: Andelsjordbruk Sverige (platshållare)</figcaption>
+      </figure>
+
+      <h4>Bli medlem i ett andelsjordbruk.</h4>
+      <p>Ett andelsjordbruk är ett direkt partnerskap mellan en grupp människor och en eller flera odlare. Du köper en andel av skörden i förväg och får grönsaker varje vecka under säsongen. Risken och belöningen delas: ett bra år ger mer i lådan, ett dåligt år mindre. Inga mellanhänder, ingen grossist – men en relation till den som odlar din mat, och insyn i hur den blir till. Modellen föddes i Japan i slutet av 1960-talet, kom till Sverige 2001 och finns idag i stora delar av landet. Läs gärna i <em>Handbok för andelsjordbruk</em> och hitta ett andelsjordbruk nära dig hos <a href="https://andelsjordbrukarforeningen.se">Andelsjordbruk Sverige</a>.</p>
+
+      <h4>Gå med i, eller starta, en tillsammansodling eller ett matvärn.</h4>
+      <p>En tillsammansodling är precis vad det låter som: människor som odlar tillsammans, ofta på en gemensam yta i staden. Ett matvärn är en lokal grupp som gemensamt odlar, handlar eller köper in mat. Filtrera på kategorin ”Tillsammansodlingar” i <a href="https://www.omstallningskartan.se">Omställningskartan</a> för inspiration – till exempel Odla Ihop i centrala Stockholm.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Östersjön – vatten, algblomning, kustlandskap</span></div>
+        <figcaption>Foto: Östersjöns ambassad (platshållare)</figcaption>
+      </figure>
+
+      <h4>Hitta en schysst livsmedelsbutik.</h4>
+      <p>Livs eller <a href="https://www.polykultur.se/">Polykultur</a>, om du bor i Stockholm – eller varför inte direkt från bonden, om du bor på landet. En REKO-ring är ett enkelt sätt: du förbeställer lokalt och hämtar på en utlämningsplats en gång i veckan. Maten blir färskare, pengarna stannar i närheten och du träffar den som odlat.</p>
+
+      <h4>Handla ekologiskt när du går till en matvarukedja.</h4>
+      <p>Jämför du priset, jämför också med vad det kostar att inte göra det. Giftfri mat är giftfri för din kropp – och för alla boende, människor och andra varelser, i närheten av jordbruket och nedströms. Tänk på Östersjöns hälsa. Östersjön har numera en egen röst: <a href="https://embassybalticsea.com/">Östersjöns ambassad</a>.</p>
+
+      <p><strong>Börja med en sak i veckan.</strong> En grönsakslåda, en odlingslott, ett byte av affär. Resten brukar följa av sig självt.</p>
+    </div>
+
+    <p class="source">Siffrorna om antalet gårdar kommer från <em>En strategi för den goda maten</em> (Omställningsnätverket).</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 3 – TISDAG: PRYLARNA
+     ============================================================ -->
+<section class="sec sec--steel" id="prylar" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Tisdag</span><span class="sep">·</span><span>Dag 2 av 8</span></p>
+    <h2 class="reveal">Prylarna</h2>
+    <p class="lede reveal">Varje pryl vi äger har en baksida: gruvdrift, fabrik, frakt och till slut avfall. Och en framsida av oanvända timmar – borrmaskinen i källaren, tältet på vinden, symaskinen som står still.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Verktygsbibliotek – hyllor med borrmaskiner och häcksaxar, människor som lånar</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Att äga saker är inte fel i sig. Men frågan är hur många av dem som behöver vara just våra, och hur mycket av våra liv som går åt till att äga dem. I stället för att köpa nytt kan vi låna, hyra, byta, laga och köpa begagnat – och göra det tillsammans med andra. Det är delningsekonomins kärna: resurser som används mer och av fler.</p>
+
+      <h4>Delande ekonomi.</h4>
+      <p>Kollaborativ Ekonomi Sverige är en ideell förening som sprider kunskap och erfarenhet av delningsekonomi. På Smarta Kartan hittar du delningstjänster och initiativ i din stad – verktygsbibliotek, klädbibliotek, leksaksbibliotek, reparationscaféer, bytesgrupper och mycket annat. Det kan vara så enkelt som en grannskapsgrupp där du lånar ut släpvagnen och lånar hem en högtryckstvätt.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Reparationscafé – någon lagar en brödrost vid ett bord</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <h4>Lokal ekonomi.</h4>
+      <p>Varje krona du spenderar är en röst. Stöd lokala verksamheter, oavsett om det är matbutiken med lokal mat, en medlemsägd bilpool eller ett cykelkök. Pengar som spenderas lokalt cirkulerar ofta vidare i den lokala ekonomin, och verksamheter med rötter i bygden är svårare att flytta. Dessutom möter du människorna bakom – och det är där gemenskapen uppstår.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Lokal butik eller verkstad med skylt och människor i rummet</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p class="todo-title">Vad kan du göra idag?</p>
+      <ul class="do">
+        <li>Gå igenom en låda, ett skåp eller ett förråd. Vad har du inte använt på ett år? Vad kan du ge bort, sälja eller byta?</li>
+        <li>Leta upp närmaste verktygsbibliotek eller reparationscafé. Ta med en pryl som är trasig.</li>
+        <li>Fråga i din grannskapsgrupp om någon vill byta saker eller tjänster med dig – en tjänst mot en tjänst, en sak mot en sak.</li>
+        <li>Handla hos den lokala hantverkaren, bokhandeln eller second hand-butiken i stället för storkedjan nästa gång.</li>
+      </ul>
+
+      <p>Målet är inte att äga så lite som möjligt. Målet är att varje sak ska användas, lagas och komma till nytta, och att de pengar vi har ska göra gott där de hamnar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 4 – ONSDAG: PENGARNA
+     ============================================================ -->
+<section class="sec sec--plum" id="pengar" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Onsdag</span><span class="sep">·</span><span>Dag 3 av 8</span></p>
+    <h2 class="reveal">Pengarna</h2>
+    <p class="lede reveal">De flesta av oss har pengar som arbetar för oss – eller snarare åt någon annan. Varje dag lånas de ut och investeras i verksamheter vi kanske aldrig har hört talas om.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Solpaneler på taken – från ETC Sparas projekt</span></div>
+        <figcaption>Foto: ETC Spara (platshållare)</figcaption>
+      </figure>
+
+      <p>En del av dem finns i fossil energi, i skogsskövling, i vapen. Svenska sparares pengar investeras brett i världen, och det är svårt att veta exakt vad ens egna pengar finansierar. Men det går att ta reda på – och det går att flytta dem.</p>
+
+      <h4>Ekobanken – flytta ditt sparkonto, ditt bolån eller kontot för din verksamhet.</h4>
+      <p>Ekobanken är en medlemsägd bank där du blir både kund och delägare. Banken riktar sina lån mot ekologiskt, socialt och kulturellt värdefulla verksamheter, och du kan följa var pengarna placeras.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Klimatsmart hyreshus eller byggplats</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <h4>Fund Your Mother – flytta dina pensionspengar bort från fossila investeringar.</h4>
+      <p>Pensionssparandet är många människors största tillgång, och det förvaltas av bolag som investerar i hela världen. Fund Your Mother visar och hjälper dig att flytta ditt sparande – till exempel din premiepension och tjänstepension – till alternativ som inte finansierar fossil energi.</p>
+
+      <h4>ETC Spara – spara i något som faktiskt bidrar till omställningen.</h4>
+      <p>Här går sparandet till exempelvis klimatsmarta hyreshus eller solpaneler. Du får inte bara en avkastning, utan kan också se vad pengarna gör.</p>
+
+      <p class="todo-title">Tre frågor att ställa till din bank redan idag:</p>
+      <ol class="ask">
+        <li>Var investeras mina pengar?</li>
+        <li>Hur stor del av mitt sparande ligger i fossil energi?</li>
+        <li>Vilken policy har banken för hållbarhet och klimat, och hur följs den upp?</li>
+      </ol>
+
+      <p><strong>Det tar en timme att byta bank eller flytta ett sparkonto.</strong> Gör det till veckans viktigaste timme.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Människor i samtal – bankmöte eller studiecirkel om pengar</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Känner du någon som redan har gjort bytet? Fråga hur de tänkte. De flesta som flyttat sitt sparande säger samma sak: det var enklare än de trodde, och de ångrar bara att de inte gjorde det tidigare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 5 – TORSDAG: BOENDET
+     ============================================================ -->
+<section class="sec sec--cream" id="boende" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Torsdag</span><span class="sep">·</span><span>Dag 4 av 8</span></p>
+    <h2 class="reveal">Boendet</h2>
+    <p class="lede reveal">Hur och var vi bor avgör det mesta annat: hur mycket vi behöver resa, hur mycket energi vi förbrukar, hur många saker vi behöver äga.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Kollektivhusets gemensamma matsal eller kök, människor i vardagsliv</span></div>
+        <figcaption>Foto: Kollektivhus.NU (platshållare)</figcaption>
+      </figure>
+
+      <p>Det är också där vi tillbringar mest tid, och där en stor del av vår energi och våra pengar går åt. Kanske är det dags att tänka efter vad ett hem egentligen är. Ett hem kan vara en plats där vi delar tvättstuga, odlingslott, garage, gästrum eller mat med grannar. Det kan vara ett hus vi bygger själva – eller ett kollektivhus där flera generationer lever nära varandra.</p>
+
+      <h4><a href="https://kollektivhus.nu">Kollektivhus.NU</a> – nätverket för dig som vill bo kollektivt.</h4>
+      <p>Här hittar du kunskap, erfarenheter och kontakter för dig som vill starta eller bo i kollektivhus. Att bo nära andra innebär att dela resurser – och vardag.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Tiny house under byggnad på Tjörn – stomme, verktyg, byggare</span></div>
+        <figcaption>Foto: Egnahemsfabriken (platshållare)</figcaption>
+      </figure>
+
+      <h4><a href="https://egnahemsfabriken.se">Egnahemsfabriken</a> – lär dig bygga ditt eget tiny house.</h4>
+      <p>På Tjörn finns en plats där människor får prova på att bygga små, billiga och hållbara hus, från ritning till praktik. Kanske är det första steget mot att bo mindre, enklare och närmare andra.</p>
+
+      <h4>Boken <em>Det Goda Hemmet</em> – ställ om din villa eller radhus.</h4>
+      <p>En handbok för dig som bor i villa eller radhus och vill ställa om. Isolering, uppvärmning, odling, vatten och el – hur ett vanligt svenskt hem kan bli ett gott hem med mindre klimatavtryck.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Bokomslag: Det Goda Hemmet</span></div>
+        <figcaption>Omslag: förlaget (platshållare)</figcaption>
+      </figure>
+
+      <h4>Energi: kan du skapa en energigemenskap?</h4>
+      <p>En energigemenskap innebär att grannar eller en hel by tillsammans producerar, lagrar, delar och handlar med el – till exempel med solpaneler på taken och ett gemensamt batteri. Idén kommer från EU:s nya regelverk för energimarknaden, och regelverket i Sverige har förändrats de senaste åren. Kolla vad som gäller i din kommun och vad som redan finns i ditt grannskap.</p>
+
+      <p class="todo-title">Vad kan du göra idag?</p>
+      <ul class="do">
+        <li>Dela något med en granne: en tvättstuga, en bil, ett verktyg, en matkasse.</li>
+        <li>Börja mäta din el- och värmeförbrukning – bara att veta förändrar beteendet.</li>
+        <li>Låna eller köp boken <em>Det Goda Hemmet</em> och gör en lista över vad som kan förbättras i ditt hem.</li>
+        <li>Prata med dina grannar om en gemensam energilösning.</li>
+      </ul>
+
+      <p>Imorgon fortsätter vi med energin – då för rörelse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 6 – FREDAG: TRANSPORTEN
+     ============================================================ -->
+<section class="sec sec--amber" id="transport" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Fredag</span><span class="sep">·</span><span>Dag 5 av 8</span></p>
+    <h2 class="reveal">Transporten</h2>
+    <p class="lede reveal">Inrikes transporter står för ungefär en tredjedel av de svenska utsläppen av växthusgaser. En av de största källorna – och en av de enklaste att göra något åt i vardagen.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Lastad lådcykel utanför ett cykelkök, barn eller veckohandling i lådan</span></div>
+        <figcaption>Foto: cykelkök (platshållare)</figcaption>
+      </figure>
+
+      <h4>Lådcykeln är det optimala färdmedlet i staden.</h4>
+      <p>Den tar dig och barnen och veckohandlingen fram och tillbaka, parkerar där bilen inte får plats och behöver ingen parkeringsplats alls. En elassisterad lådcykel har ett batteri på några hundra wattimmar – elbilens batteri rymmer i storleksordningen hundra gånger mer. Det betyder att tillverkningen av batteriet kräver en bråkdel av resurserna, och att laddningen kostar nästan ingenting. Lägg till att cykeln ger motion, frisk luft och kontakt med staden på ett sätt bilen aldrig gör. Lokalt byggda lådcyklar finns på flera håll i landet.</p>
+
+      <p><strong>PS.</strong> Ska du fixa en cykel eller lådcykel? Kolla om ni har ett cykelkök i närheten. Bagarmossens cykelkök och Göteborgs cykelkök är exempel – på <a href="https://cykelkoket.org/">cykelkoket.org</a> hittar du fler. Där kan du låna verktyg, lära dig laga cykeln och ibland bygga en egen lådcykel, ofta av begagnade delar.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Medlemmar vid en bilpool – nycklar, bilar, människor</span></div>
+        <figcaption>Foto: bilpool (platshållare)</figcaption>
+      </figure>
+
+      <h4>Bilpooler – bilen när du behöver den, utan att äga den.</h4>
+      <p>En bilpool ger dig tillgång till bil utan köpkostnad, försäkring, service och värdeminskning. I en medlemsägd bilpool är det medlemmarna själva som äger och bestämmer. Exempel: <a href="https://www.stockholmsbilpool.se/">Stockholms bilpool</a> och <a href="https://www.falubilpool.nu/">Falubilpool</a>.</p>
+
+      <h4><a href="https://skjutsgruppen.se">Skjutsgruppen.se</a> – för längre resor.</h4>
+      <p>Skjutsgruppen är en samåkningstjänst där du kan hitta eller erbjuda skjuts. Bli medlem och pröva att samåka nästa gång du ska längre än du vill cykla. Det är billigare, trevligare och bättre för klimatet än att köra ensam.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Samåkning på landsväg – bil med passagerare, kartvy</span></div>
+        <figcaption>Foto: Skjutsgruppen (platshållare)</figcaption>
+      </figure>
+
+      <p class="todo-title">Vad kan du göra idag?</p>
+      <ul class="do">
+        <li>Kolla om du har en cykel som fungerar. Pumpa däcken, smörj kedjan, ta en tur.</li>
+        <li>Låna eller hyra en lådcykel och prova att göra veckohandlingen med den.</li>
+        <li>Anmäl dig till en bilpool i din stad.</li>
+        <li>Bli medlem i Skjutsgruppen och boka en samåkning till nästa resa.</li>
+      </ul>
+
+      <p>Transport är inte bara en fråga om teknik. Det är också en fråga om vad vi har nära oss – och hur vi väljer att umgås med varandra på vägen.</p>
+    </div>
+
+    <p class="source">Uppgiften om inrikes transporters andel av utsläppen bygger på nationell klimatstatistik.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 7 – LÖRDAG: LÄRANDET
+     ============================================================ -->
+<section class="sec sec--teal" id="larande" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Lördag</span><span class="sep">·</span><span>Dag 6 av 8</span></p>
+    <h2 class="reveal">Lärandet</h2>
+    <p class="lede reveal">En vecka av praktiska förändringar väcker frågor: Varför gör vi detta? Hur vet vi att det fungerar? Och vad gör jag sedan?</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Grundkurs under en helg – deltagare i cirkel, anteckningar på blädderblock</span></div>
+        <figcaption>Foto: Omställningsnätverket (platshållare)</figcaption>
+      </figure>
+
+      <p>Lördagen handlar därför om lärande och inspiration – verktygen för att hålla i gång.</p>
+
+      <h4>Kurser.</h4>
+      <p><a href="https://www.omstallning.net/kurser">Omställningsnätverkets grundkurs</a> ges ett antal gånger per år, oftast under en helg på olika platser i landet. Kursen utgår från kurskonceptet Transition Launch, utvecklat av internationella Transition Network och givet hundratals gånger runt om i världen. Den är verktygsorienterad på ett kreativt och inspirerande sätt och handlar om både yttre och inre omställning – på individ- och lokalsamhällsnivå. Du får kunskap om hur olika kriser hänger ihop och skapar en metakris, om omställningsrörelsens historia, principer och verktyg, om hur vi bygger kulturell förändring och hur vi samarbetar i hälsosamma grupper. Kursen riktar sig till dig som vill gå från oro till hoppfull handling. Vill du bjuda in en grundkurs där du bor? Skicka ett mejl till <a href="mailto:info@omstallning.net">info@omstallning.net</a>.</p>
+
+      <h4>Folkhögskolor.</h4>
+      <p>Många folkhögskolor runt om i landet erbjuder kurser med fokus på omställning. Vilka som ges ändras från termin till termin – kolla folkhögskola.nu eller sidan <a href="https://www.omstallning.net/kurser">omstallning.net/kurser</a>.</p>
+
+      <h4><a href="https://omstallningskanalen.se/">Omställningskanalen</a> – en TV-kanal för omställningsrörelsen.</h4>
+      <p>Med inspiration, kunskap och berättelser om en hållbar framtid. Här hittar du intervjuer, föredrag och praktiska exempel från hela landet.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Filmvisning av Avtryck – publik i rummet, duken</span></div>
+        <figcaption>Foto: Campfire Stories (platshållare)</figcaption>
+      </figure>
+
+      <h4>Filmer.</h4>
+      <p><em><a href="https://www.campfire-stories.org/imprint-avtryck/">Avtryck</a></em> – en film av Campfire Stories och Omställningsnätverket. Se den, gärna tillsammans med andra. Filmen är också ett bra sätt att bjuda in till ett första möte i ditt grannskap.</p>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Bokomslagen: Omställningshandboken, Framtidens by, Smittsam generositet</span></div>
+        <figcaption>Omslag: förlagen (platshållare)</figcaption>
+      </figure>
+
+      <h4>Böcker.</h4>
+      <p>På svenska: <em>Omställningshandboken – guide till att skapa blomstrande lokala gemenskaper</em>, <em>Framtidens by</em> och <em>Smittsam generositet</em>. På engelska: Rob Hopkins <em>How to Fall in Love with the Future</em> och <em>From What Is to What If</em>, samt <em>At Work in the Ruins</em>.</p>
+
+      <p class="todo-title">Vad kan du göra idag?</p>
+      <ul class="do">
+        <li>Anmäl dig till grundkursen eller tipsa någon annan.</li>
+        <li>Titta på ett avsnitt av Omställningskanalen.</li>
+        <li>Låna en av böckerna på biblioteket och starta en bokcirkel.</li>
+        <li>Ordna en filmvisning av <em>Avtryck</em> för grannar och vänner.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 8 – SÖNDAG: INRE OMSTÄLLNING
+     ============================================================ -->
+<section class="sec sec--cream" id="inre" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Söndag</span><span class="sep">·</span><span>Dag 7 av 8</span></p>
+    <h2 class="reveal">Inre omställning</h2>
+    <p class="lede reveal">Att ställa om samhället handlar inte bara om förändringar i det yttre – om transporter, boende eller matproduktion. Det handlar också om de förändringar vi behöver göra inom oss.</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Samtalscirkel – människor sittande i en ring, gärna utomhus</span></div>
+        <figcaption>Foto: Omställningsnätverket (platshållare)</figcaption>
+      </figure>
+
+      <p>Både som individer och som kollektiv, för att den yttre förändringen överhuvudtaget ska bli möjlig. Det finns mycket som talar för att det är här den verkliga kraften för systemskifte finns.</p>
+      <p>Därför fokuserar Omställningsnätverket på både yttre och inre omställning – också kallad kulturell transformation. Det samhälle vi har idag är byggt på värderingar, världsbilder och en kultur som vi människor har skapat över tid. Nu behöver vi granska dessa och se om de hjälper eller stjälper oss i strävan efter ett samhälle som fungerar för alla – såväl människor som andra varelser.</p>
+      <p>Varje människas inre omställning är något unikt och behöver ta den tid det tar. Det är en livslång resa, och den kanske redan har börjat utan att du kallar det för en inre omställning. Du kanske redan har börjat ställa frågor om hur du vill leva, vad du värderar och vem du vill vara i den värld vi går mot. Det är början.</p>
+      <p>Den inre omställningen påminner oss om att vi är del av något större och helt beroende av naturen omkring oss. Den bjuder in till en fördjupad relation till oss själva, till varandra och till resten av naturen. På individuell nivå och i de grupper vi ingår i kan den handla om att synliggöra och sätta ord på våra behov och känslor. Det ger oss bättre balans och personlig hållbarhet, som hjälper oss att må väl och att bidra mer långsiktigt.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Naturpromenad utan mål – skog, stig, ljus</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Inom omställningsrörelsen tänker vi oss gärna att förändring sker på flera nivåer samtidigt: i händelser och parametrar, i mönster och strukturer, och till sist i våra modeller av verkligheten – det som kallas paradigm. Det är där värderingarna bor. Det är därför inre omställning inte är en privat angelägenhet, utan en del av samhällsförändringen.</p>
+
+      <p class="todo-title">Vad kan du göra idag?</p>
+      <ul class="do">
+        <li>Ta en stund för dig själv. Skriv ned vad du är tacksam för, vad du oroar dig för och vad du längtar efter.</li>
+        <li>Prata med någon du litar på om hur du känner inför världen. Att sätta ord på det hjälper.</li>
+        <li>Gå ut i naturen, utan mål. Lyssna.</li>
+        <li>Läs en bok som hjälper dig fördjupa tanken: till exempel <em>Naturens hemlighet</em> av Eva Sanner eller <em>Naturlagen</em> av Pella Thiel och Henrik Hallgren.</li>
+        <li>Var med i ett samtal i grupp – till exempel i en Culture Transformation Circle, eller starta en egen.</li>
+      </ul>
+
+      <blockquote style="margin:2rem 0;padding:1.2rem 0 1.2rem 1.4rem;border-left:3px solid var(--accent);max-width:var(--prose)">
+        <p style="font-family:var(--serif);font-size:1.2rem;line-height:1.4;margin:0 0 .5rem">”the changes we need to make within ourselves to transition to the more caring, equitable, beautiful, sustainable and resilient world our hearts are longing for”</p>
+        <p style="font-size:.85rem;color:var(--muted);margin:0">Internationella Transition Network om inre omställning – förändringarna vi behöver göra inom oss, för att nå den värld våra hjärtan längtar efter.</p>
+      </blockquote>
+
+      <p>Läs mer om hur vi arbetar med inre omställning och vilka samtalsgrupper och träffar som är på gång på <a href="https://www.omstallning.net/inre-omstallning/">omstallning.net/inre-omstallning</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEKTION 9 – MÅNDAG IGEN: START A EN GRUPP
+     ============================================================ -->
+<section class="sec sec--navy" id="grupp" data-sec>
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="day">Måndag igen</span><span class="sep">·</span><span>Dag 8 av 8</span></p>
+    <h2 class="reveal">Starta en omställningsgrupp i ditt grannskap</h2>
+    <p class="lede reveal">Veckan är slut, men arbetet fortsätter. Nu är frågan: vad händer imorgon? Och med vem?</p>
+
+    <div class="prose reveal">
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Filmvisning i en bygdegård – publik, duk, affisch</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Det första steget är att se vad som redan finns. Kanske finns en omställningsgrupp i närheten. Kolla bland <a href="https://www.omstallning.net/medlemsforeningar">Omställningsnätverkets medlemsföreningar</a> och på <a href="https://www.omstallningskartan.se">Omställningskartan</a>. Där finns odlingar, bytargrupper, föreläsningar, verkstäder och mycket annat.</p>
+      <p>Om det inte finns något: starta något. Det behöver inte vara stort. <a href="https://omstallningskanalen.se/video/130">Lisa Holmgren berättar i detalj på Omställningskanalen</a> hur hon arbetar med grannskapande. Det kan vara så enkelt som att hålla en filmvisning – av exempelvis <em>Avtryck</em> – eller att starta en grupp för att byta saker och tjänster. Eller vad som nu passar i din lokala kontext.</p>
+      <p>Det allra viktigaste, och det som står i centrum för omställningsrörelsen – eller ska vi säga <em>görelsen</em> – är att någon börjar. Och att ni blir fler.</p>
+
+      <figure class="fig fig--left">
+        <div class="ph"><span><b>Bild</b>Bytesgrupp eller verkstad – människor lämnar och hämtar saker</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p class="todo-title">Några råd på vägen, grundade i rörelsens principer:</p>
+      <ul class="do">
+        <li><strong>Börja lokalt.</strong> Gräv där du står. Det lokala är en överblickbar skala där det är lättare att bygga relationer och skapa tillit.</li>
+        <li><strong>Gör det själv.</strong> Gå från passivitet och känslan av att ”det är upp till någon annan” till att själv ta tag i saker.</li>
+        <li><strong>Dela fritt.</strong> Omställning är en gräsrotsrörelse. Idéer kan anammas snabbt och brett eftersom varje lokalsamhälle äger sin egen process. Omställning ser olika ut på olika platser, och den mångfalden vill vi uppmuntra.</li>
+        <li><strong>Samarbeta brett.</strong> Alla som delar våra grundläggande värderingar är potentiella samarbetspartners. För att klara den nödvändiga omställningen behöver vi mobilisera alla delar av samhället.</li>
+        <li><strong>Bygg på lust.</strong> Balans mellan arbete och vila, mellan görande och reflektion. Fira det som går bra.</li>
+      </ul>
+
+      <figure class="fig fig--right">
+        <div class="ph"><span><b>Bild</b>Grannskapsträff utomhus – kaffebord på gården</span></div>
+        <figcaption>Foto: deltagande organisation (platshållare)</figcaption>
+      </figure>
+
+      <p>Du behöver inte kunna allt. Omställningsnätverket finns här för dig: gå grundkursen, hör av dig till <a href="mailto:info@omstallning.net">info@omstallning.net</a>, bli medlem eller månadsgivare. Tillsammans bygger vi en stark rörelse.</p>
+      <p>Vi började veckan med analysen och slutar den med en inbjudan: ställ om, på en vecka – och sedan nästa vecka, och nästa. Välkommen till Omställningsrörelsen.</p>
+    </div>
+
+    <div class="intro-cta reveal">
+      <a class="btn btn--solid" href="https://www.omstallning.net/kurser">Gå grundkursen</a>
+      <a class="btn" href="https://www.omstallning.net/medlemsforeningar">Bli medlem</a>
+      <a class="btn" href="https://www.omstallningskartan.se">Hitta din grupp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h3>Omställningsnätverket</h3>
+        <p>Ideell förening och nationell hubb för omställningsrörelsen i Sverige – en del av Transition Network, som finns i över 60 länder.</p>
+      </div>
+      <div>
+        <h3>Kom i kontakt</h3>
+        <ul>
+          <li><a href="mailto:info@omstallning.net">info@omstallning.net</a></li>
+          <li><a href="https://www.omstallning.net/">omstallning.net</a></li>
+          <li><a href="https://www.omstallning.net/kurser">Kurser</a></li>
+          <li><a href="https://www.omstallningskartan.se">Omställningskartan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Var med</h3>
+        <ul>
+          <li><a href="https://www.omstallning.net/medlemsforeningar">Bli medlem eller månadsgivare</a></li>
+          <li><a href="https://omstallningskanalen.se/">Omställningskanalen</a></li>
+          <li><a href="https://www.omstallning.net/principer">Våra principer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">Ställ om på en vecka! – prototyp. Bilder och partnerlogotyper är platshållare och ersätts före publicering. Ingen spårning, inga kakor.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var cue  = document.getElementById('cue');
+  var bar  = document.getElementById('progress');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function dotFor(id){
+    for (var i=0;i<dots.length;i++){ if (dots[i].getAttribute('href') === '#'+id) return dots[i]; }
+    return null;
+  }
+  if ('IntersectionObserver' in window){
+    var activeIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        dots.forEach(function(d){ d.classList.remove('active'); d.removeAttribute('aria-current'); });
+        var d = dotFor(e.target.id);
+        if (d){ d.classList.add('active'); d.setAttribute('aria-current','true'); }
+      });
+    }, {rootMargin:'-48% 0px -48% 0px'});
+    secs.forEach(function(s){ activeIO.observe(s); });
+
+    var mat = document.getElementById('mat');
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        cue.classList.toggle('hidden', e.isIntersecting);
+      });
+    }, {threshold:0.02}).observe(mat);
+
+    if (!reduced){
+      var revealIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); }
+        });
+      }, {threshold:0.12, rootMargin:'0px 0px -5% 0px'});
+      document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    window.addEventListener('scroll', function(){
+      cue.classList.toggle('hidden', window.scrollY > window.innerHeight * 0.6);
+    }, {passive:true});
+  }
+
+  var ticking = false;
+  function updateBar(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(updateBar); }
+  }, {passive:true});
+  updateBar();
+})();
+</script>
+</body>
+</html>
